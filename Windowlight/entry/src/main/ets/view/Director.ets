@@ -1,36 +1,46 @@
-// Windowlight scaffold / B / temporary integration interface
-import { S } from '../game/Story'
+import { S, VOLS, chapter, isChat, cutMs } from '../game/Story'
 import { Session } from '../game/Session'
-import { linked } from '../game/Evidence'
-import { Frame, W, GOLD, MILK, SOFT, CELL, BRUSH, FADE } from './Layout'
-import { title, overlay } from './Shelf'
+import { Frame, W, GOLD, MILK, PRINT, FADE, LayerType } from './Layout'
+import { title, complete, overlay } from './Shelf'
+import { opening, upstairs } from './Reading'
+import { chat, question, choose } from './Threads'
 import { investigate } from './Investigation'
-import { clues } from './Clues'
-export function draw(g: Session):Frame {
+import { clues, field } from './Clues'
+import { finale } from './Finale'
+
+function header(b: Frame,g: Session): void {
+  const p=g.run.stage
+  const bare=(p>=S.Bridge) || p===S.Silence || p===S.Wait
+  const hideTitle=p===S.Diary || p===S.Spell || p===S.Scar
+  if (!bare && !hideTitle && !g.memory) {
+    b.shade(0,0,W,59,'#E4071825',FADE)
+    b.badge(32,15,VOLS[g.run.volume])
+    b.text(67,6,355,40,chapter(p,g.run.volume),15,MILK,PRINT)
+  }
+  if (g.memory) b.text(35,10,123,32,'结尾回放',14,GOLD)
+  b.small('pause','pause','暂停',750,6)
+  if (!bare && !g.memory) {
+    b.small('help','bulb','提示',705,6)
+    b.small('notes','book','手记与群聊回看',660,6)
+  }
+}
+export function draw(g: Session): Frame {
   const b=new Frame(g.book.calm)
   const p=g.run.stage
-  const ready=linked('a','0')
-  if (g.home) {
-    title(b,g)
-    b.box(554,24,232,36,'#DC112735',4,'#819FB6B6')
-    b.center(554,24,232,36,'基础框架    /    剧情待接入',14,GOLD,CELL)
-  } else {
-    if(p===S.Threshold || p===S.Portrait || p===S.Ponds) {
-      const first=p===S.Threshold
-      const end=p===S.Ponds
-      b.base=first?'room':end?'street':'door'
-      b.shade(0,0,694,380,'#FA071925',FADE,90)
-      b.pic('@crest',51,56,62,25)
-      b.text(125,51,435,35,'桥头楼上    /    模块联调',15,GOLD,CELL)
-      b.text(49,110,575,58,first?'书桌前':end?'线索核对完成':'门外的雨',32,MILK,CELL)
-      b.rule(51,182,382)
-      b.text(52,193,582,75,first?(ready?'推理模块已接入，可以试走古城街图。':'先点击下方按钮，检查场景切换和返回。'):
-        end?'已走完独立演练。合入剧情模块后接回原有故事。':'场景已切换。右上角可以暂停阅读，回到书封。',16,SOFT,CELL)
-      b.button(first?'x':'r',first?'查看下一幕':'返回书桌',52,292,166,45,true,true)
-      if(first && ready) b.button('y','演练推理',233,292,156,45)
-    } else if(p===S.Parallel || p===S.Ticket) clues(b,g)
-    else investigate(b,g)
-    b.small('pause','pause','暂停',750,6)
+  if (g.home) title(b,g)
+  else if (p===S.End) complete(b,g)
+  else {
+    if (p<=S.Reader) opening(b,g)
+    else if (isChat(p)) chat(b,g)
+    else if (p===S.Upstairs || p===S.Window) upstairs(b,g)
+    else if (p===S.Question || p===S.Align || p===S.Resonance) question(b,g)
+    else if (p===S.Parallel || p===S.Ticket || p===S.Contrast) clues(b,g)
+    else if (p===S.Byline || p===S.Street || p===S.Route || p===S.Why || p===S.Archive ||
+      p===S.Margin || p===S.Recipient || p===S.Unsent) investigate(b,g)
+    else if (p===S.Choice) choose(b,g)
+    else if (p<S.Bridge) field(b,g)
+    else finale(b,g)
+    header(b,g)
   }
   overlay(b,g)
   if (g.panel) b.motion=''
