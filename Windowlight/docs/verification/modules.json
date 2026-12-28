@@ -1,0 +1,533 @@
+{
+  "command": "node tests/modules.cjs",
+  "stats": {
+    "nodes": 268,
+    "edges": 802
+  },
+  "total": 58,
+  "passed": 58,
+  "results": [
+    {
+      "id": "N01",
+      "type": "正常",
+      "scope": "状态遍历",
+      "input": "从两个入口穷举可达状态，反向检查每处均能收束",
+      "expected": "4 种选择，2 个收尾",
+      "actual": "4 种选择，2 个收尾",
+      "ok": true
+    },
+    {
+      "id": "N02",
+      "type": "正常",
+      "scope": "默认入口",
+      "input": "空记录第一次点开始故事",
+      "expected": "Threshold",
+      "actual": "Threshold",
+      "ok": true
+    },
+    {
+      "id": "N03",
+      "type": "正常",
+      "scope": "开场",
+      "input": "水纹、遗照、黄纸、辨认划痕、放下、翻日记",
+      "expected": "Diary",
+      "actual": "Diary",
+      "ok": true
+    },
+    {
+      "id": "B01",
+      "type": "边界",
+      "scope": "拉远之前",
+      "input": "日记停留 4319 毫秒",
+      "expected": "Diary / 0",
+      "actual": "Diary / 0",
+      "ok": true
+    },
+    {
+      "id": "B02",
+      "type": "边界",
+      "scope": "拉远起点",
+      "input": "再过 1 毫秒",
+      "expected": "Diary / 1",
+      "actual": "Diary / 1",
+      "ok": true
+    },
+    {
+      "id": "B03",
+      "type": "边界",
+      "scope": "暂停时钟",
+      "input": "拉远时暂停并等待 100 秒",
+      "expected": "Diary",
+      "actual": "Diary",
+      "ok": true
+    },
+    {
+      "id": "N04",
+      "type": "正常",
+      "scope": "删评",
+      "input": "锁文后 700 毫秒",
+      "expected": "Comments / 1",
+      "actual": "Comments / 1",
+      "ok": true
+    },
+    {
+      "id": "N05",
+      "type": "正常",
+      "scope": "手记",
+      "input": "评论消失以后",
+      "expected": "Deleted / 这不是小说。",
+      "actual": "Deleted / 这不是小说。",
+      "ok": true
+    },
+    {
+      "id": "N06",
+      "type": "正常",
+      "scope": "第一句话",
+      "input": "先确认现场，再与先回应文字比较",
+      "expected": "1 条，无回复 / 3 条，池塘线索",
+      "actual": "1 条，无回复 / 3 条，池塘线索",
+      "ok": true
+    },
+    {
+      "id": "N07",
+      "type": "正常",
+      "scope": "独立篇目",
+      "input": "分别保存提问、辨认收件人",
+      "expected": "Question / Recipient",
+      "actual": "Question / Recipient",
+      "ok": true
+    },
+    {
+      "id": "N08",
+      "type": "正常",
+      "scope": "回放隔离",
+      "input": "回放第一篇结尾后返回收藏",
+      "expected": "2 / 进度不变",
+      "actual": "2 / 进度不变",
+      "ok": true
+    },
+    {
+      "id": "N09",
+      "type": "正常",
+      "scope": "回到分岔",
+      "input": "从古城照片处重读",
+      "expected": "Street / 2",
+      "actual": "Street / 2",
+      "ok": true
+    },
+    {
+      "id": "B04",
+      "type": "边界",
+      "scope": "取消确认",
+      "input": "打开重读对话框再取消",
+      "expected": "Street",
+      "actual": "Street",
+      "ok": true
+    },
+    {
+      "id": "N10",
+      "type": "正常",
+      "scope": "重读",
+      "input": "第二篇重新开始后检查收藏",
+      "expected": "Threshold / 2",
+      "actual": "Threshold / 2",
+      "ok": true
+    },
+    {
+      "id": "E01",
+      "type": "异常",
+      "scope": "无效入口",
+      "input": "尝试读出篇号 2 与不存在的旧入口",
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "id": "E02",
+      "type": "异常",
+      "scope": "物件次序",
+      "input": "先触碰黄纸",
+      "expected": "Portrait / 不变",
+      "actual": "Portrait / 不变",
+      "ok": true
+    },
+    {
+      "id": "B05",
+      "type": "边界",
+      "scope": "照片",
+      "input": "先点箱子，反复点同一处",
+      "expected": "2 / 不可继续",
+      "actual": "2 / 不可继续",
+      "ok": true
+    },
+    {
+      "id": "E03",
+      "type": "异常",
+      "scope": "错配后重试",
+      "input": "先选水下，再选楼上",
+      "expected": "Align / Resonance",
+      "actual": "Align / Resonance",
+      "ok": true
+    },
+    {
+      "id": "E04",
+      "type": "异常",
+      "scope": "跳过抬头",
+      "input": "直接要求翻页",
+      "expected": "Key",
+      "actual": "Key",
+      "ok": true
+    },
+    {
+      "id": "B06",
+      "type": "边界",
+      "scope": "连线边缘",
+      "input": "手指刚好离开车票，在古城卡片边缘松开",
+      "expected": "true / b",
+      "actual": "true / b",
+      "ok": true
+    },
+    {
+      "id": "E05",
+      "type": "异常",
+      "scope": "越界连线",
+      "input": "屏外松开",
+      "expected": "空",
+      "actual": "空",
+      "ok": true
+    },
+    {
+      "id": "E06",
+      "type": "异常",
+      "scope": "浮层穿透",
+      "input": "手记打开时发送下层答案",
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "id": "N11",
+      "type": "正常",
+      "scope": "行程对应",
+      "input": "核对古城以后",
+      "expected": "Street",
+      "actual": "Street",
+      "ok": true
+    },
+    {
+      "id": "E07",
+      "type": "异常",
+      "scope": "损坏存档",
+      "input": "把第二篇第一步伪造成自动切镜",
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "id": "E08",
+      "type": "异常",
+      "scope": "结局证据",
+      "input": "把接钥匙的路径放进锁文格",
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "id": "E09",
+      "type": "异常",
+      "scope": "格式验证",
+      "input": "空值、截断、错误版本、超长、偏好类型、索引与序号错误",
+      "expected": "8 个均被拒绝",
+      "actual": "8 个均被拒绝",
+      "ok": true
+    },
+    {
+      "id": "B07",
+      "type": "边界",
+      "scope": "手动模式",
+      "input": "沉默镜头停留 99 秒",
+      "expected": "Silence",
+      "actual": "Silence",
+      "ok": true
+    },
+    {
+      "id": "N12",
+      "type": "正常",
+      "scope": "结尾顺序",
+      "input": "逐项比对最后五个场景",
+      "expected": "锁文独立 / 钥匙独立",
+      "actual": "锁文独立 / 钥匙独立",
+      "ok": true
+    },
+    {
+      "id": "B08",
+      "type": "边界",
+      "scope": "等一个句号",
+      "input": "第 1749 毫秒与第 1750 毫秒",
+      "expected": "1 / 2 / 。",
+      "actual": "1 / 2 / 。",
+      "ok": true
+    },
+    {
+      "id": "N13",
+      "type": "正常",
+      "scope": "无声模式",
+      "input": "关闭音乐和音效后查看黄纸",
+      "expected": "无声，保留字幕",
+      "actual": "无声，保留字幕",
+      "ok": true
+    },
+    {
+      "id": "N16",
+      "type": "正常",
+      "scope": "第 306 页",
+      "input": "合并发言人、标点与正文，忽略空白，对照补页转写的摘要",
+      "expected": "13 条，475 字符，一致",
+      "actual": "13 条，475 字符，一致",
+      "ok": true
+    },
+    {
+      "id": "B10",
+      "type": "边界",
+      "scope": "提前翻看",
+      "input": "等待句号的第一条消息期间打开手记",
+      "expected": "不提前揭晓",
+      "actual": "不提前揭晓",
+      "ok": true
+    },
+    {
+      "id": "N17",
+      "type": "正常",
+      "scope": "消息解锁",
+      "input": "句号到达之后重新查看手记",
+      "expected": "一个句号",
+      "actual": "一个句号",
+      "ok": true
+    },
+    {
+      "id": "B11",
+      "type": "边界",
+      "scope": "回放标题",
+      "input": "在收藏中回看桥、锁文、抬头和接钥匙",
+      "expected": "只显示回放标题",
+      "actual": "只显示回放标题",
+      "ok": true
+    },
+    {
+      "id": "B12",
+      "type": "边界",
+      "scope": "划痕时钟",
+      "input": "进入、停顿后暂停、恢复淡去、重读",
+      "expected": "可读 / 可读 / 淡去 / 可读",
+      "actual": "可读 / 可读 / 淡去 / 可读",
+      "ok": true
+    },
+    {
+      "id": "N18",
+      "type": "正常",
+      "scope": "校报落款",
+      "input": "翻开前隐藏，翻开后核对姓名和工作室",
+      "expected": "陈曦 / 陈文逸 / 工作室",
+      "actual": "陈曦 / 陈文逸 / 工作室",
+      "ok": true
+    },
+    {
+      "id": "N19",
+      "type": "正常",
+      "scope": "铺垫",
+      "input": "核对四条路径的 11 个先后节点",
+      "expected": "顺序一致",
+      "actual": "顺序一致",
+      "ok": true
+    },
+    {
+      "id": "N20",
+      "type": "正常",
+      "scope": "观察顺序",
+      "input": "任意次序标出照片三处",
+      "expected": "6 种均可继续",
+      "actual": "6 种均可继续",
+      "ok": true
+    },
+    {
+      "id": "E13",
+      "type": "异常",
+      "scope": "地图",
+      "input": "跨站，走错后核对，点下车处回头",
+      "expected": "拒绝 / 拒绝 / 回到起点",
+      "actual": "拒绝 / 拒绝 / 回到起点",
+      "ok": true
+    },
+    {
+      "id": "B13",
+      "type": "边界",
+      "scope": "重复改选",
+      "input": "连续改第一条 240 次，再填错末条并读档",
+      "expected": "adf / 3",
+      "actual": "adf / 3",
+      "ok": true
+    },
+    {
+      "id": "N21",
+      "type": "正常",
+      "scope": "回复连线",
+      "input": "只改末条，保留其余答案",
+      "expected": "Archive",
+      "actual": "Archive",
+      "ok": true
+    },
+    {
+      "id": "E14",
+      "type": "异常",
+      "scope": "圈选上限",
+      "input": "已经圈了两条，试着圈第三条",
+      "expected": "ac",
+      "actual": "ac",
+      "ok": true
+    },
+    {
+      "id": "N22",
+      "type": "正常",
+      "scope": "旧消息",
+      "input": "逆序圈选、取消、纠正后提交",
+      "expected": "Contrast",
+      "actual": "Contrast",
+      "ok": true
+    },
+    {
+      "id": "N23",
+      "type": "正常",
+      "scope": "留言出现条件",
+      "input": "核对错误后将红线连到受访家长",
+      "expected": "Ponds",
+      "actual": "Ponds",
+      "ok": true
+    },
+    {
+      "id": "B15",
+      "type": "边界",
+      "scope": "池塘静默",
+      "input": "先显示沉默，停顿后才出现追问",
+      "expected": "1850 ms 后出现",
+      "actual": "1850 ms 后出现",
+      "ok": true
+    },
+    {
+      "id": "N24",
+      "type": "正常",
+      "scope": "池塘与草稿",
+      "input": "先喊名字，后问话，群里留下半句",
+      "expected": "未发送",
+      "actual": "未发送",
+      "ok": true
+    },
+    {
+      "id": "E15",
+      "type": "异常",
+      "scope": "草稿隔离",
+      "input": "群聊回看不应含未发送草稿或定性旁白",
+      "expected": "无",
+      "actual": "无",
+      "ok": true
+    },
+    {
+      "id": "N25",
+      "type": "正常",
+      "scope": "换篇接读",
+      "input": "从任一结尾进入另一个结尾，保留原回应且不自动解锁",
+      "expected": "四条均符合",
+      "actual": "四条均符合",
+      "ok": true
+    },
+    {
+      "id": "B14",
+      "type": "边界",
+      "scope": "切镜中换模式",
+      "input": "日记拉远时暂停改手动模式，继续翻页",
+      "expected": "Comments",
+      "actual": "Comments",
+      "ok": true
+    },
+    {
+      "id": "N27",
+      "type": "正常",
+      "scope": "重看照片",
+      "input": "最后找到书包，点已标出的钟楼",
+      "expected": "书包 / 钟楼 / 存档未变",
+      "actual": "书包 / 钟楼 / 存档未变",
+      "ok": true
+    },
+    {
+      "id": "N26",
+      "type": "正常",
+      "scope": "照片续读",
+      "input": "按钟楼、箱子、书包顺序观察并读档",
+      "expected": "7",
+      "actual": "7",
+      "ok": true
+    },
+    {
+      "id": "E16",
+      "type": "异常",
+      "scope": "旧存档隔离",
+      "input": "错误版本不能覆盖新数据",
+      "expected": "拒绝",
+      "actual": "拒绝",
+      "ok": true
+    },
+    {
+      "id": "N14",
+      "type": "正常",
+      "scope": "双槽读档",
+      "input": "写入黄纸、行程，重新创建存储服务",
+      "expected": "Ticket",
+      "actual": "Ticket",
+      "ok": true
+    },
+    {
+      "id": "E10",
+      "type": "异常",
+      "scope": "损坏回退",
+      "input": "损坏最新一份，旧槽有效",
+      "expected": "Paper / 有提示",
+      "actual": "Paper / 有提示",
+      "ok": true
+    },
+    {
+      "id": "E11",
+      "type": "异常",
+      "scope": "双槽损坏",
+      "input": "两份均损坏",
+      "expected": "空书架 / 有提示",
+      "actual": "空书架 / 有提示",
+      "ok": true
+    },
+    {
+      "id": "E12",
+      "type": "异常",
+      "scope": "磁盘异常",
+      "input": "模拟刷新失败",
+      "expected": "已告警 / Ticket",
+      "actual": "已告警 / Ticket",
+      "ok": true
+    },
+    {
+      "id": "N15",
+      "type": "正常",
+      "scope": "恢复写入",
+      "input": "解除写入失败后重试",
+      "expected": "告警解除 / Answer",
+      "actual": "告警解除 / Answer",
+      "ok": true
+    },
+    {
+      "id": "B09",
+      "type": "边界",
+      "scope": "并发刷新",
+      "input": "首次写入阻塞期间连续更新两次",
+      "expected": "2 次刷新 / Caught",
+      "actual": "2 次刷新 / Caught",
+      "ok": true
+    }
+  ]
+}

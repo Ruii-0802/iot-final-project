@@ -1,0 +1,14 @@
+{
+  "reachableStates": 268,
+  "allowedTransitions": 802,
+  "deadEnds": 0,
+  "distinctBranches": [
+    "0/1/0",
+    "0/2/0",
+    "1/1/1",
+    "1/2/1"
+  ],
+  "scenes": 64,
+  "endings": 2,
+  "twoVolumeSaveBytes": 581
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "route": 0,
+    "observations": 72,
+    "sameActionsAndScreenText": true,
+    "captureRunSha256": "16e7aa614140a970a7662cba205700a4a9472652eb71598c62102305237dd04d",
+    "finalRunSha256": "16e7aa614140a970a7662cba205700a4a9472652eb71598c62102305237dd04d"
+  },
+  {
+    "route": 1,
+    "observations": 72,
+    "sameActionsAndScreenText": true,
+    "captureRunSha256": "708642d0d7e366a42df284ca55f0a27c56ab00b53966b0621850a8d66f9d3292",
+    "finalRunSha256": "708642d0d7e366a42df284ca55f0a27c56ab00b53966b0621850a8d66f9d3292"
+  },
+  {
+    "route": 2,
+    "observations": 72,
+    "sameActionsAndScreenText": true,
+    "captureRunSha256": "e5b01a7f8c998e28decc6d3ddc4c7d54411c3336bd068580cf15d9cffd79b6f8",
+    "finalRunSha256": "e5b01a7f8c998e28decc6d3ddc4c7d54411c3336bd068580cf15d9cffd79b6f8"
+  },
+  {
+    "route": 3,
+    "observations": 72,
+    "sameActionsAndScreenText": true,
+    "captureRunSha256": "6ec204fe9204c85ceb723ac3bf0a03699340cbab3d65ed465b300bf228c70f48",
+    "finalRunSha256": "6ec204fe9204c85ceb723ac3bf0a03699340cbab3d65ed465b300bf228c70f48"
+  }
+]

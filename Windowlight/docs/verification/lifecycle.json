@@ -1,0 +1,9 @@
+{
+  "bundle": "com.qiaotou.lanterncheck",
+  "stageBefore": "Threshold",
+  "background": "Home",
+  "foreground": "暂停阅读",
+  "back": "Threshold",
+  "backFromSettings": "暂停阅读",
+  "identical": true
+}

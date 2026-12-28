@@ -1,0 +1,16 @@
+[
+  {
+    "flavour": "release",
+    "sha256": "262795ab82a974a52b11c799de63420ff8ce20b164c6e0dcf04b03c5a5e7ab74",
+    "bytes": 14170440,
+    "result": "BUILD SUCCESSFUL",
+    "signed": false
+  },
+  {
+    "flavour": "windowcheck",
+    "sha256": "109baa38847d5342e689f89ea39a5b0512710a26ea68711aea914e9cd8d2c60d",
+    "bytes": 14170430,
+    "result": "BUILD SUCCESSFUL",
+    "signed": false
+  }
+]

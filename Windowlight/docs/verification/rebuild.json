@@ -1,0 +1,18 @@
+{
+  "scenario": "从独立解压的源码重新构建，再逐项比较产物。",
+  "sourceFilesCompared": 135,
+  "commands": [
+    "node tools/preview/compile.cjs",
+    "node tests/modules.cjs",
+    "node tests/paths.cjs",
+    "node tests/edition.cjs",
+    "node tests/continuity.cjs",
+    ".\\build-local.ps1 -Release"
+  ],
+  "hapEntriesCompared": 103,
+  "hapEntryDifferences": 0,
+  "playerByteIdentical": true,
+  "playerSha256": "4c2afd354d2b677581c2ad89524e126c10b3bb8e7d6152a80061f57fed23859d",
+  "trialSha256": "fe47a47d830b478a46069f485a7012c1ee4dcc48fb6fdd1b195f0d4162f3e464",
+  "devicePackageSha256": "262795ab82a974a52b11c799de63420ff8ce20b164c6e0dcf04b03c5a5e7ab74"
+}

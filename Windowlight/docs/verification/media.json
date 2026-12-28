@@ -1,0 +1,35 @@
+[
+  {
+    "file": "walkthrough.mp4",
+    "duration": 508.03,
+    "width": 1600,
+    "height": 742,
+    "fps": 24,
+    "chapters": 30,
+    "monoRmsDb": -28.66,
+    "monoPeak": 0.9569,
+    "bytes": 32579269
+  },
+  {
+    "file": "detour.mp4",
+    "duration": 15.73,
+    "width": 1600,
+    "height": 742,
+    "fps": 24,
+    "chapters": 3,
+    "monoRmsDb": -18.81,
+    "monoPeak": 0.8116,
+    "bytes": 806774
+  },
+  {
+    "file": "showcase.mp4",
+    "duration": 120.0,
+    "width": 1600,
+    "height": 900,
+    "fps": 24,
+    "chapters": 19,
+    "monoRmsDb": -21.7,
+    "monoPeak": 0.9192,
+    "bytes": 11970497
+  }
+]

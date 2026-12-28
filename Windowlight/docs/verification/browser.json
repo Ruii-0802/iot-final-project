@@ -1,0 +1,59 @@
+{
+  "edition": "Windowlight 1.1.0",
+  "runs": [
+    {
+      "path": 0,
+      "volume": 1,
+      "reply": "a",
+      "ending": "断章",
+      "steps": 71
+    },
+    {
+      "path": 1,
+      "volume": 2,
+      "reply": "b",
+      "ending": "接住钥匙的人",
+      "steps": 71
+    },
+    {
+      "path": 2,
+      "volume": 1,
+      "reply": "b",
+      "ending": "断章",
+      "steps": 71
+    },
+    {
+      "path": 3,
+      "volume": 2,
+      "reply": "a",
+      "ending": "接住钥匙的人",
+      "steps": 71
+    }
+  ],
+  "errors": [],
+  "overflow": [],
+  "assetErrors": [],
+  "external": [],
+  "photoResume": true,
+  "photoReview": true,
+  "routeCorrection": true,
+  "reload": "Dates",
+  "quoteCorrection": true,
+  "markCorrection": true,
+  "pairs": [
+    "Parallel",
+    "Parallel",
+    "Ticket",
+    "Street",
+    "Street",
+    "Street",
+    "Align",
+    "Why",
+    "Why",
+    "Why",
+    "Recipient"
+  ],
+  "upGesture": "See",
+  "replayed": 2,
+  "captureCount": 149
+}

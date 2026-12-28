@@ -1,0 +1,48 @@
+{
+  "paths": 4,
+  "factsPerPath": 8,
+  "restoredTurns": 284,
+  "chapterResets": 16,
+  "appearance": {
+    "1a": {
+      "划痕": "Scar",
+      "父亲落款": "Byline",
+      "工作室": "Byline",
+      "旧纸条": "Margin",
+      "未读留言": "Ponds",
+      "回家要求": "Danger",
+      "第二次追问": "Facing",
+      "草稿": "Unsent"
+    },
+    "2b": {
+      "划痕": "Scar",
+      "父亲落款": "Byline",
+      "工作室": "Byline",
+      "旧纸条": "Margin",
+      "未读留言": "Ponds",
+      "回家要求": "Danger",
+      "第二次追问": "Facing",
+      "草稿": "Unsent"
+    },
+    "1b": {
+      "划痕": "Scar",
+      "父亲落款": "Byline",
+      "工作室": "Byline",
+      "旧纸条": "Margin",
+      "未读留言": "Ponds",
+      "回家要求": "Danger",
+      "第二次追问": "Facing",
+      "草稿": "Unsent"
+    },
+    "2a": {
+      "划痕": "Scar",
+      "父亲落款": "Byline",
+      "工作室": "Byline",
+      "旧纸条": "Margin",
+      "未读留言": "Ponds",
+      "回家要求": "Danger",
+      "第二次追问": "Facing",
+      "草稿": "Unsent"
+    }
+  }
+}

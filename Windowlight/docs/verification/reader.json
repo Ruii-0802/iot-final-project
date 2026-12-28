@@ -1,0 +1,36 @@
+{
+  "cases": [
+    "独立手记和发言 0",
+    "独立手记和发言 1",
+    "取消回退与确认回退",
+    "跨篇回放后仍在原来的结尾",
+    "重读第二篇不影响第一篇及两个收藏"
+  ],
+  "notes": [
+    {
+      "path": 0,
+      "uniquePages": 20,
+      "checkedBothDirections": true
+    },
+    {
+      "path": 1,
+      "uniquePages": 20,
+      "checkedBothDirections": true
+    }
+  ],
+  "logs": [
+    {
+      "path": 0,
+      "uniquePages": 19,
+      "checkedBothDirections": true
+    },
+    {
+      "path": 1,
+      "uniquePages": 19,
+      "checkedBothDirections": true
+    }
+  ],
+  "overflows": [],
+  "errors": [],
+  "complete": true
+}

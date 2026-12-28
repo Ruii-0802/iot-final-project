@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桥头楼上　项目与运行手册</title>
+<style>
+@page{size:A4;margin:0}
+@font-face{font-family:Bridge;src:url(../entry/src/main/resources/rawfile/fonts/brush.ttf) format("truetype")}
+:root{--ink:#152d3a;--tint:#536972;--wine:#9d432f;--line:#c9c8bc;--teal:#216061;--sand:#ece7da;--milk:#faf8f1;--gold:#e8c88d;--serif:'STZhongsong','SimSun',serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,dl,dd,blockquote{margin:0}
+body{background:#c3ccc8;font:15px/1.75 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-underline-offset:.24em}
+section{position:relative;display:block;margin:16px auto 26px;width:210mm;height:296.8mm;page-break-after:always;background:var(--milk);padding:0 14mm;overflow:hidden;box-shadow:0 4px 16px #182e3830}
+section:last-child{page-break-after:auto}
+header,footer,.flex{display:flex;align-items:center;justify-content:space-between}
+header{height:78px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.06em;color:var(--tint);padding-top:11px}
+header a,.fine a{text-decoration:none}
+header strong{font-family:Bridge,STKaiti,KaiTi;font-weight:normal;font-size:24px;letter-spacing:.03em;color:var(--ink)}
+header span{font-family:var(--serif);margin:0 11px;color:#a98a5b;font-size:16px}
+footer{position:absolute;left:14mm;right:14mm;bottom:22px;height:41px;border-top:1px solid var(--line);font-size:12px;color:var(--tint);padding-top:8px;letter-spacing:.04em}
+footer b{font-family:Georgia,serif;font-weight:400;color:var(--wine);font-size:19px}
+main{padding-top:27px}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;line-height:1.33;text-wrap:balance}
+h1{font-size:37px;letter-spacing:.022em;margin:5px 0 11px}
+h2{font-size:22px;margin:0 0 9px}
+h3{font-size:18px;margin:0 0 5px;color:var(--teal)}
+p{font-size:15px;line-height:1.78}
+.lead{font-size:16px;color:#385361;line-height:1.82}
+.kicker{font-size:12.7px;letter-spacing:.18em;color:var(--wine);font-weight:600;line-height:1.5}
+.gap{margin-top:21px}.mid{margin-top:15px}.lg{margin-top:30px}
+strong{font-weight:600}
+img{display:block;width:100%;height:auto;border-radius:2px}
+figcaption{font-size:12.6px;color:var(--tint);margin-top:7px;line-height:1.64}
+small,.small{font-size:13.35px;line-height:1.75;color:var(--tint)}
+.strip{border-left:3px solid var(--wine);background:#f1ebde;padding:14px 18px}
+.strip strong{color:#893927}
+.strip p{font-size:14px}
+.row,.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.row{align-items:center;grid-template-columns: .98fr 1.02fr;column-gap:23px}
+.duo p,.row p{font-size:14px;line-height:1.82}
+hr{border:none;border-top:1px solid var(--line);margin:22px 0}
+.quote{border-top:1px solid #e6d2b2;border-bottom:1px solid #e6d2b2;padding:16px 0;text-align:center;font:21px/1.5 var(--serif);color:#764633}
+table{border-collapse:collapse;width:100%;font-size:13.8px;line-height:1.7}
+th,td{padding:10px 13px;text-align:left;vertical-align:top}
+th{border-bottom:1px solid #a8b9b0;border-top:1px solid #a8b9b0;color:var(--teal);background:#e7ede7;font-weight:600}
+td{border-bottom:1px solid #d9d6ca}
+td:first-child{color:#24565b;font-weight:600}
+.tight td,.tight th{padding:7px 9px;font-size:13.5px}
+code,pre{font:14px/1.6 Consolas,'Courier New',monospace}
+code{color:#194d54}
+pre{background:#172f3c;color:#f2e9d5;padding:14px 18px;white-space:pre-wrap;border-left:4px solid #b88a59;margin:12px 0 0;line-height:1.7}
+.call{font:20px/1.65 var(--serif);color:var(--teal)}
+.label{font-size:12px;color:var(--wine);letter-spacing:.09em;font-weight:600;margin-bottom:6px}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#c8d4cb;border:1px solid #c8d4cb}
+.path div{padding:12px 12px 15px;background:#edf1e9}
+.path b,.path em{display:block}
+.path b{color:var(--teal);font:19px var(--serif)}
+.path em{font:13px/1.68 "Microsoft YaHei",sans-serif;padding-top:6px;color:#374c4d}
+.digit{font:normal 50px/1.2 Georgia,serif;color:var(--wine);margin-right:8px}
+.cover{padding:0;background:#0f2230;color:#e7ca8b}
+.land{height:647px;position:relative;background:linear-gradient(180deg,rgba(12,30,42,.35),transparent 50%,#0f2230 100%),linear-gradient(90deg,#071726b0,#0a192921 78%),url(../entry/src/main/resources/rawfile/hero.webp) 64% center/cover}
+.land .top{position:absolute;left:54px;right:54px;top:39px;padding-bottom:14px;border-bottom:1px solid #f2d9a759;display:flex;align-items:center;justify-content:space-between;color:#eee5d4;font-size:12.5px;letter-spacing:.18em}
+.land .brand{position:absolute;left:50px;top:271px}
+.brand h1{font:102px/1.21 Bridge,STKaiti,KaiTi;color:#fff3db;letter-spacing:.01em;text-shadow:0 2px 12px #112332;white-space:nowrap;margin:15px 0 0}
+.brand img{width:375px}
+.brand p{font:21px/1.6 var(--serif);letter-spacing:.23em;color:#f6d896;margin-left:4px}
+.cover main{padding:0 54px;margin-top:-5px;position:relative}
+.cover .intro{font:26px/1.65 var(--serif);color:#fff1d9}
+.cover .desc{color:#bcd0d0;font-size:14px;margin-top:16px}
+.toc{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:0;margin-top:26px}
+.toc a{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #78929e52;padding:10px 0;color:#f1e7d0;font-size:14.2px;text-decoration:none}
+.toc a span{color:var(--gold);font:16px Georgia}
+.cover footer{border-top-color:#78929e66;color:#a7bbbf}
+.cover footer b{color:#e5cc98;font-size:15px}
+.device{display:flex;align-items:stretch;gap:16px}
+.device .pile{width:50%}
+.device h3{font-size:21px}
+.caption{font-size:13px;color:#46666b}
+.rightnote{padding-left:21px;border-left:1px solid var(--line)}
+.item{display:grid;grid-template-columns:85px 1fr;column-gap:14px;border-bottom:1px solid #d6d5ca;padding:11px 0}
+.item strong{font-size:14.5px;color:var(--teal)}
+.item p{font-size:14px;line-height:1.76}
+.map{background:#e6ebe5;border:1px solid #bdc9bd;padding:18px 20px;color:var(--ink)}
+.map .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.map .box{text-align:center;padding:11px 13px;border:1px solid #a6b7ac;background:#fffdf4}
+.map .box b,.map .box i{display:block}
+.map .box b{font:18px/1.5 var(--serif);color:#204d53}
+.map .box i{font:13px/1.6 "Microsoft YaHei",sans-serif;color:var(--tint)}
+.map .core{background:#183847;border:none;color:white;letter-spacing:.03em}
+.map .core b{font-size:21px;color:#f2d9a9}
+.map .core i{color:#e5f2eb}
+.flow{font:14px/1.4 "Microsoft YaHei",sans-serif;text-align:center;color:#345d5b;padding:8px 0}
+.src{font-size:12.5px;line-height:1.85;color:var(--tint)}
+.spoil{color:var(--wine)}
+#p3 hr,#p4 hr{margin:15px 0}
+#p3 .gap,#p4 .gap{margin-top:16px}
+#p4 .path div{padding:9px 12px}
+#p4 .path b{font-size:17px}
+#p7 hr{margin:13px 0}#p7 .gap{margin-top:15px}#p7 .mid{margin-top:10px}#p7 .quote{padding:10px 0}
+#p8 .map .box{padding:9px 13px}#p9 .tight td{padding:5.5px 10px}
+#p9 .gap{margin-top:16px}#p9 hr{margin:13px 0}
+#p10 .gap{margin-top:15px}#p10 .mid{margin-top:12px}
+@media print{body{background:white}section{margin:0;box-shadow:none}a{text-decoration:none}}
+.section-breath h2{margin-top:19px}h1{margin-bottom:14px}.duo img,.mainart img{border-radius:3px}.duo{gap:18px}.caption{font-size:13.3px}.guide-index .item{grid-template-columns:115px 1fr}.guide-index .item p{line-height:1.75}.guide-index .item:last-child{border:0}.largefig{margin:20px auto 0}.small code{font-size:13px}.call{line-height:1.68}.strip p{line-height:1.8}.short{margin-top:12px}.cardcol h3{margin-top:7px}.labels{display:flex;gap:10px}.measure{margin-top:20px;border-top:1px solid #a1b1ac;padding-top:10px}.measure b{margin-right:9px;display:inline-block}.map {margin:16px 0 20px}.role{font-size:12.5px}.tiny{font-size:12px}.mid h3{font-size:18px}.toc{margin-top:19px}.toc a{padding:7px 0}.toc a:last-child {grid-column:1}.tight th,.tight td{padding:8px 10px}.box.core{background:#183847}.cover .desc{margin-top:12px}.land{height:616px}.cover main{margin-top:0}.mark{font:25px var(--serif);color:#8A3A29;margin:13px 0 6px}.hero-label{font:14px/1.7 var(--serif);margin-top:5px}.measure .digit{font-size:36px}.measure p{font-size:14px}.qa-table td:first-child{min-width:120px}.qa-table td:last-child{min-width:175px}.short-gap{margin-top:13px}
+
+#p3 .largefig,#p4 .largefig{width:86%;margin:13px auto 0}
+#p3 .gap,#p4 .gap,#p5 .gap,#p8 .gap{margin-top:16px}
+#p3 .quote {padding:12px 0}#p4 .path div{padding:11px 10px}
+#p10 .gap {margin-top:14px} #p10 .item {padding:9px 0}
+#p10 pre{padding:11px 19px}#p10 .mid{margin-top:10px}#p8 .map {padding:15px 20px}
+#p8 .box {padding:9px 12px} #p8 .tight td{padding:7px 9px}
+#p1 .toc{margin-top:29px}#p1 .toc a{padding:10px 0}
+#p4 .largefig{width:81%}#p4 .path em{font-size:12.6px}#p3 .largefig{width:84%}</style></head><body><section id="p1" class="cover">
+<div class="land"><div class="top"><span>移动应用开发基础</span><span>HarmonyOS　/　1.1.0</span></div>
+<div class="brand"><p>双篇互动小说</p><h1>桥头楼上</h1>
+<img src="../entry/src/main/resources/rawfile/ink/ribbon.svg" alt="">
+<p>项目与运行手册</p></div></div>
+<main><p class="intro">“我在楼上，看他们一页一页地读我。<br>没有人抬头。”</p>
+<p class="desc">一篇刚完结的小说忽然被锁。读者群里，有人在找一位失联的女孩，<br>也有人一直在看他们怎样读这个故事。</p>
+<nav class="toc"><a href="#p2">试玩与操作<span>02</span></a><a href="#p7">回应与篇末<span>07</span></a><a href="#p3">划痕与校报<span>03</span></a><a href="#p8">工程结构<span>08</span></a><a href="#p4">照片与地图<span>04</span></a><a href="#p9">实际测试<span>09</span></a><a href="#p5">群聊与留言<span>05</span></a><a href="#p10">构建与交付<span>10</span></a><a href="#p6">第 306 页与池塘<span>06</span></a></nav></main><footer>课程与内部体验　／　第 3 页起含剧情和解法<b>Windowlight</b></footer></section><section id="p2"><header><a href="#p1"><strong>桥头楼上</strong><span> / </span>项目与运行手册</a><div>试玩与操作　／　无剧透</div></header><main><div class="kicker">01　试玩与操作</div><h1>从门缝里的水纹开始</h1><p class="lead">第一次读，直接点「开始故事」。两篇共用开场，各有自己的收尾。没读过原作也可以从卧室里的三样东西入手，慢慢认出群聊里的每一个人。</p><div class="largefig mainart"><figure><img src="media/01-cover.jpg" alt="图 01　鸿蒙手机模拟器上的书封。默认进入第一篇，点「选择篇目」可直接从第二篇开头读起。"><figcaption>图 01　鸿蒙手机模拟器上的书封。默认进入第一篇，点「选择篇目」可直接从第二篇开头读起。</figcaption></figure></div><div class="guide-index mid"><div class="item"><strong>戴上耳机</strong><p>音效和音乐可分开关。低语有字幕，错过了可以重听。想自己翻页，可在设置中开启「减弱动效，手动切镜」。</p></div><div class="item"><strong>试着连一条线</strong><p>红色线头可以拖到另一边。每个拖动题都能用点按完成。看照片时，按住画面移动放大镜，松手标记。</p></div><div class="item"><strong>翻书或点灯</strong><p>书本收着见过的片段和群消息。灯泡先给观察方向，只有点「查看解法」才会揭示答案。</p></div><div class="item"><strong>暂停与接读</strong><p>暂停可回书封或重读。两篇分别保存进度，已经读完的结尾可以回放。读完一篇，也可直接接读另一种收尾。</p></div></div><div class="strip gap"><p><strong>离线试玩</strong>　将试玩包解压到电脑，再用 Edge 或 Chrome 打开 HTML。继续阅读时请保留文件位置和浏览器。进度只存在当前设备。</p></div><p class="small gap">故事涉及家庭伤害、死亡与心理危机。请按自己的节奏阅读。下一页开始展示解法和剧情。</p></main><footer><a href="#p1">双篇互动小说　·　返回目录</a><b>02</b></footer></section>
+<section id="p3"><header><a href="#p1"><strong>桥头楼上</strong><span> / </span>项目与运行手册</a><div>划痕与校报　／　故事与玩法</div></header><main><div class="kicker">02　划痕与校报</div><h1>终点等她的人</h1><p class="lead">卧室里，女孩写下“我听话”“我爱妈妈”。纸下缘有一道压得过深的划痕，停一停能看见另一句话。此时孩子口中的爸爸还没有名字。</p><div class="duo gap"><figure><img src="verification/screens/hover.jpg" alt="图 02　停在划痕上，或用手指轻点。"><figcaption>图 02　停在划痕上，或用手指轻点。</figcaption></figure><figure><img src="verification/screens/soaked.jpg" alt="图 03　字被水洇开，仍可在原处重读。"><figcaption>图 03　字被水洇开，仍可在原处重读。</figcaption></figure></div><p class="quote gap">“爸爸说，听话就不会挨打。”</p><h2 class="gap">从称呼走到姓名</h2><p class="">日记慢慢拉远，房间变成小说中的一页。读者群对照校运会的旧闻，发现“唐果”的经历和陈曦重合。记者手里的那半张纸，恰好把采访落款折在背面。</p><div class="largefig mainart"><figure><img src="media/05-byline.jpg" alt="图 04　翻开折角，读到“受访家长　陈文逸”。照片的提供方正是他的工作室。"><figcaption>图 04　翻开折角，读到“受访家长　陈文逸”。照片的提供方正是他的工作室。</figcaption></figure></div><div class="strip gap"><p><strong>留到后面再懂</strong>　校报现在只回答他和陈曦是什么关系。采访里的终点、蓝白校服与照片落款，后面都会再见到。</p></div></main><footer><a href="#p1">双篇互动小说　·　返回目录</a><b>03</b></footer></section>
+<section id="p4"><header><a href="#p1"><strong>桥头楼上</strong><span> / </span>项目与运行手册</a><div>照片与地图　／　故事与玩法</div></header><main><div class="kicker">03　照片与地图</div><h1>她们走过哪条街</h1><p class="lead">车票只写了终点站。读者还得找出同行的人、谁在拖箱子，以及她们沿哪条街走。《日落之前》的放大镜和可回退路线就放在这一段。</p><div class="largefig mainart"><figure><img src="media/06-street.jpg" alt="图 05　书包、箱子、钟楼可按任意顺序发现。点标记能重读。"><figcaption>图 05　可以先看钟楼，也可以先找书包和箱子。点已标好的位置，能再看这处细节。</figcaption></figure></div><div class="path gap"><div><b>看人</b><em>校服和校报对上了</em></div><div><b>看物</b><em>箱子在另一人手里</em></div><div><b>看远处</b><em>钟楼在正前方</em></div><div><b>回到日记</b><em>找左转处的王冠</em></div></div><div class="duo gap"><figure><img src="media/07-map.jpg" alt="图 06　经过梧桐路口，向左到水晶宫。"><figcaption>图 06　经过梧桐路口，向左到水晶宫。</figcaption></figure><figure><img src="media/36-together.jpg" alt="图 07　群里传回确认陈曦安全的消息。"><figcaption>图 07　群里传回确认陈曦安全的消息。</figcaption></figure></div><h2 class="gap">地图可以走错</h2><p class="">行程只能连接相邻地点。若走到旧书店，可点梧桐路口退回，用日记里的左转和门上的王冠修正终点。</p><div class="strip gap"><p><strong>保持原来的叙事顺序</strong>　走错不会触发惩罚。确认陈曦安全后，群里才有人问，那扇从里面推不开的窗究竟是谁的。</p></div></main><footer><a href="#p1">双篇互动小说　·　返回目录</a><b>04</b></footer></section>
+<section id="p5"><header><a href="#p1"><strong>桥头楼上</strong><span> / </span>项目与运行手册</a><div>群聊与留言　／　故事与玩法</div></header><main><div class="kicker">04　群聊与留言</div><h1>“为什么呀？”回的是哪一句</h1><p class="lead">警长说了两句话，读者接连追问。小龙女那句“为什么呀？”看起来像在附和，旁边却留着一截与“最后一年”有关的引文。</p><div class="duo gap"><figure><img src="media/30-dates.jpg" alt="图 08　在群里先读到两条原话和三条回话。"><figcaption>图 08　在群里先读到两条原话和三条回话。</figcaption></figure><figure><img src="media/09-bind.jpg" alt="图 09　从右向左拖线，或给每一行点选甲、乙。"><figcaption>图 09　从右向左拖线，或给每一行点选甲、乙。</figcaption></figure></div><table class="gap tight "><tr><th>回话</th><th>接到</th><th>从哪儿看出来</th></tr><tr><td>她不还在准备考试吗？</td><td>甲</td><td>她在质疑休学。</td></tr><tr><td>为什么呀？</td><td>乙</td><td>残留引文说的是最后一年，接写错日期。</td></tr><tr><td>书都不念了，哪来的同桌？</td><td>甲</td><td>她在追问休学后怎么还有同桌。</td></tr></table><h2 class="gap">把插话再读一遍</h2><p class="">圈出“输入法”和“配角”两次转移话题的发言。读者已经见过日记页边的“不要告诉他”，现在又有了关于终点、女儿和工作室的记录。</p><div class="duo gap"><figure><img src="media/11-recipient.jpg" alt="图 10　将旧日记的线头连到受访家长。"><figcaption>图 10　将旧日记的线头连到受访家长。</figcaption></figure><figure><img src="media/12-ponds.jpg" alt="图 11　核准收件人后，才打开原来的留言。"><figcaption>图 11　核准收件人后，才打开原来的留言。</figcaption></figure></div><div class="strip gap"><p><strong>先让玩家认出收件人</strong>　校报给出姓名，记者记得那篇采访。这里把几个已经见过的人并列，玩家可以自己拿手记核对。</p></div></main><footer><a href="#p1">双篇互动小说　·　返回目录</a><b>05</b></footer></section>
+<section id="p6"><header><a href="#p1"><strong>桥头楼上</strong><span> / </span>项目与运行手册</a><div>第 306 页与池塘　／　故事与玩法</div></header><main><div class="kicker">05　第 306 页与池塘</div><h1>从一句点名到一个句号</h1><p class="lead">第 306 页的十三条发言分在六屏里。先是有人在群里点名，接着是几位读者的惊讶、警长的来历、撤回的推荐和诊断。最后，她叫出林水仙的名字。</p><div class="duo gap"><figure><img src="media/13-306.jpg" alt="图 12　长段自述单独呈现，保留原来的语气。"><figcaption>图 12　长段自述单独呈现，保留原来的语气。</figcaption></figure><figure><img src="media/14-dot.jpg" alt="图 13　群聊静下来，线下赶路，然后等到一个句号。"><figcaption>图 13　群聊静下来，线下赶路，然后等到一个句号。</figcaption></figure></div><p class="quote gap">“林水仙，你在看的话，回复我点什么好吗？”</p><h2 class="gap">话到了嘴边</h2><p class="">陈文逸赶到池塘，先喊“陈曦！”，接着要她跟他回去。林水仙只是看着他。画面停留片刻，他才追问“你把她藏哪儿了？”</p><div class="duo gap"><figure><img src="media/16-facing.jpg" alt="图 14　前后两句话分开出现，给沉默留出时间。"><figcaption>图 14　前后两句话分开出现，给沉默留出时间。</figcaption></figure><figure><img src="media/17-unsent.jpg" alt="图 15　“原来日记里说的‘他’……”停在输入框。"><figcaption>图 15　“原来日记里说的‘他’……”停在输入框。</figcaption></figure></div><h2 class="gap">半句话留给玩家</h2><p class="">先前的“听话”和“不要告诉他”回到同一个画面。点「删掉这半句」，再翻回群聊，那条草稿没有发出去。接下来需要选择的是自己愿意对她说的话。</p><p class="small gap">补图按原稿第 306 页转写。池塘新画面、变化的输入框和承接文字属于本版互动演绎。</p></main><footer><a href="#p1">双篇互动小说　·　返回目录</a><b>06</b></footer></section>
+<section id="p7"><header><a href="#p1"><strong>桥头楼上</strong><span> / </span>项目与运行手册</a><div>回应与篇末　／　故事与玩法</div></header><main><div class="kicker">06　回应与篇末</div><h1>玩家先说哪一句</h1><p class="lead">玩家的第一句话改变了群里的回应，也改变了赶去现场的人怎样获得消息。两种选择最后都回到读者分享各自经历的那一段。</p><div class="duo gap"><figure><img src="media/19-quiet.jpg" alt="图 16　先询问安全。群里没有马上等到回复。"><figcaption>图 16　先询问安全。群里没有马上等到回复。</figcaption></figure><figure><img src="media/20-wrote.jpg" alt="图 17　先回应文字。水仙问起最后那篇日记。"><figcaption>图 17　先回应文字。水仙问起最后那篇日记。</figcaption></figure></div><table class="gap tight "><tr><th>选择</th><th>群里的变化</th><th>线下怎样接上</th></tr><tr><td>你现在安全吗？</td><td>聊天框里只见自己的提问。</td><td>同行的人核实工作室的留言，沿旧址赶往池塘。</td></tr><tr><td>我认真读完了。</td><td>水仙再次回话，提到池塘和灯。</td><td>缪妙读出她发来的位置，赶路的人看见了灯。</td></tr></table><h2 class="gap">两次抵达</h2><div class="duo gap"><figure><img src="media/21-lock.jpg" alt="图 18　壹 · 断章。镜头最后回到锁定的小说。"><figcaption>图 18　壹 · 断章。镜头最后回到锁定的小说。</figcaption></figure><figure><img src="media/23-catch.jpg" alt="图 19　贰 · 接住钥匙的人。钥匙落进摊开的手心。"><figcaption>图 19　贰 · 接住钥匙的人。钥匙落进摊开的手心。</figcaption></figure></div><div class="guide-index mid"><div class="item"><strong>壹　断章</strong><p>桥、车灯、陈曦被安置、赶路。最后留在被锁的正文和两句诗上，不再往后交代。</p></div><div class="item"><strong>贰　接住钥匙的人</strong><p>口哨响起，向上滑动或点亮着的窗口。接住钥匙后读到片尾祝愿。</p></div></div><div class="strip gap"><p><strong>另一种收尾</strong>　首次接读会沿用刚才的回应。玩家要亲自走完另一篇的收尾，才能把第二个结尾放进收藏。</p></div></main><footer><a href="#p1">双篇互动小说　·　返回目录</a><b>07</b></footer></section>
+<section id="p8"><header><a href="#p1"><strong>桥头楼上</strong><span> / </span>项目与运行手册</a><div>工程结构　／　HarmonyOS</div></header><main><div class="kicker">07　工程结构</div><h1>手指松开后发生了什么</h1><p class="lead">这是一页持续运行的 ArkUI 故事。两种入口把手指动作交给同一套 ArkTS 规则，得到下一段文字、插画、动作区域和声音。</p><div class="map">
+<div class="two"><div class="box"><b>鸿蒙手机</b><i>EntryAbility · Index · TouchArea</i></div><div class="box"><b>离线试玩</b><i>触摸、鼠标、键盘</i></div></div>
+<div class="flow">↓　统一为动作和有效前台时间　↓</div>
+<div class="box core"><b>Session · Story · Evidence</b><i>检查当前场景与输入 → 更新 Run → 决定显示内容</i></div>
+<div class="flow">↓　投影当前界面或保存进度　↓</div>
+<div class="two"><div class="box"><b>Director · Frame</b><i>画面、可操作区域、声音事件</i></div><div class="box"><b>Library · Journal</b><i>双槽交替写入，读取时验证轨迹</i></div></div></div><h2 class="gap">以街图为例</h2><p class="">点梧桐路口时，界面把地点编号交给 step。linked 检查它与当前位置是否相邻。可走就更新草稿，不可走则说明原因。只有核对行程成功，才会进到群友报平安的页面。</p><table class="gap tight "><tr><th>字段</th><th>保存的含义</th><th>例子</th></tr><tr><td>volume / stage</td><td>当前篇目和画面</td><td>0 为第一篇，Route 为街图。</td></tr><tr><td>bits</td><td>已发现细节的组合</td><td>书包、箱子、钟楼各占一位，全部找到是 7。</td></tr><tr><td>draft</td><td>仍在编辑的选项</td><td>路线 ac 表示走到梧桐路口后左拐。</td></tr><tr><td>reply</td><td>先说什么</td><td>1 先问安全，2 先回应她的文字。</td></tr><tr><td>trace</td><td>可重放的有效操作</td><td>修改草稿时替换尾部，保留此前的故事顺序。</td></tr></table><div class="strip gap"><p><strong>恢复机制</strong>　保存当前进度、最远位置和解锁轨迹。两个槽轮流写入，启动时重放并检查轨迹。如果最新槽损坏，先尝试上一份有效记录。</p></div></main><footer><a href="#p1">双篇互动小说　·　返回目录</a><b>08</b></footer></section>
+<section id="p9"><header><a href="#p1"><strong>桥头楼上</strong><span> / </span>项目与运行手册</a><div>实际测试　／　HarmonyOS</div></header><main><div class="kicker">08　实际测试</div><h1>把四条路径走一遍</h1><p class="lead">两篇各有两种第一句话。用模拟器的实际按钮和手势跑完四条路径，分别检查回应、线下消息和篇末。浏览器另外检查默认播放时间和触屏。</p><div class="duo gap"><div class="measure"><b class="digit">58</b>个模块用例<p>正常 27 项、边界 15 项、异常 16 项。</p></div><div class="measure"><b class="digit">268</b>个可达规则状态<p>802 个允许的转移，都有走到篇末的路径。</p></div></div><table class="gap tight qa-table"><tr><th>检查项</th><th>怎样操作</th><th>实际结果</th></tr><tr><td>照片与地图</td><td>分别按六种次序找三样东西，绕路后退回。</td><td>三处任意顺序有效，允许改线。</td></tr><tr><td>引文与圈选</td><td>先连错再改，试图多选一条。</td><td>保留上下文，给出局部提示。</td></tr><tr><td>草稿隔离</td><td>删掉半句，再回到群聊记录。</td><td>发言里找不到未发送文字。</td></tr><tr><td>第 306 页</td><td>核对十三条发言的次序与正文。</td><td>规范化后 475 个字符与基准一致。</td></tr><tr><td>原生恢复</td><td>在两条消息出现后，强制关闭应用再启动。</td><td>继续阅读回到同屏，文字一致。</td></tr><tr><td>换篇与回放</td><td>取消换篇再确认，重开，完成另一篇，回放。</td><td>确认前不覆盖，回放不改进度。</td></tr></table><div class="duo gap"><figure><img src="verification/screens/before_stop.jpg" alt="图 20　强制停止前的群聊。"><figcaption>图 20　强制停止前的群聊。</figcaption></figure><figure><img src="verification/screens/after_restart.jpg" alt="图 21　重新启动并继续阅读后，同样的五条消息。"><figcaption>图 21　重新启动并继续阅读后，同样的五条消息。</figcaption></figure></div><div class="strip gap"><p><strong>验证范围</strong>　原生画面取自 API 17 虚拟手机。网页在 Edge 中验证六种视口，触屏模拟包括竖持旋转。设备实测不包含实体手机、平板和微信内置预览。</p></div><p class="small gap">完整输入、预期和实际结果见工程 docs/verification。状态数量只统计剧情与可改的作答，不把音乐、计时或菜单组合算作剧情。</p></main><footer><a href="#p1">双篇互动小说　·　返回目录</a><b>09</b></footer></section>
+<section id="p10"><header><a href="#p1"><strong>桥头楼上</strong><span> / </span>项目与运行手册</a><div>构建与交付　／　HarmonyOS</div></header><main><div class="kicker">09　构建与交付</div><h1>怎样在自己的电脑上运行</h1><p class="lead">给读者的压缩包只需要一份离线网页和无剧透说明。需要看源码、跑模拟器或复核用例时，再使用 HarmonyOS 工程。</p><h2 class="gap">从工程启动</h2><div class="guide-index mid"><div class="item"><strong>01　打开</strong><p>在 DevEco Studio 打开含 AppScope 和 entry 的 Windowlight。</p></div><div class="item"><strong>02　运行</strong><p>启动 API 17 手机模拟器，选 entry 运行。验证环境为 DevEco Studio 5.0.13.240 和 HarmonyOS SDK 5.0.5。</p></div><div class="item"><strong>03　验收</strong><p>初次显示第一篇，收藏 0 / 2。试着关掉音乐，重启后核对设置。</p></div></div><h2 class="gap">复现构建和检查</h2><pre>.<span>\</span>build-local.ps1 -Release
+node tests/modules.cjs --report
+node tests/paths.cjs --report
+node tests/edition.cjs --report
+node tools/preview/compile.cjs</pre><p class="small gap">PowerShell 在工程根目录执行。脚本默认使用 D 盘的 DevEco Studio。更换目录、运行原生测试以及生成单文件网页的具体命令见 README。未签名 HAP 用于开发环境。</p><h2 class="gap">交付内容</h2><table class="gap tight "><tr><th>需要什么</th><th>从哪里开始</th></tr><tr><td>直接试玩</td><td>解压「桥头楼上_最终试玩包.zip」，在电脑浏览器打开 HTML。</td></tr><tr><td>看运行过程</td><td>两分钟课堂演示和完整两篇连读在工程 docs/media，含剧透。</td></tr><tr><td>看证据和改编</td><td>从 README 进入需求说明书、设计说明、模块接口和实测记录。</td></tr></table><div class="strip gap"><p><strong>课程提交</strong>　评分标准要求在学习通作业答案中同时填写有效 GitHub 仓库链接和本人 GitHub 账号名称，缺少任一项按零分处理。请用实际提交记录说明个人分工。</p></div></main><footer><a href="#p1">双篇互动小说　·　返回目录</a><b>10</b></footer></section></body></html>

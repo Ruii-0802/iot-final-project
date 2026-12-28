@@ -1,0 +1,17 @@
+{
+  "source": "提供的第 306 页补图在整理稿中的群聊转写",
+  "sceneRange": [
+    "At",
+    "Arrivals",
+    "OneOfYou",
+    "Readers",
+    "Diagnosis",
+    "Ask"
+  ],
+  "messages": 13,
+  "characters": 475,
+  "normalization": "保留发言人、标点与文字，忽略空白",
+  "transcriptDigest": "5fbb082032ae7f5c746c850fc24d3c1cb0ece52e0bf3638c21079b91f624ae79",
+  "gameDigest": "5fbb082032ae7f5c746c850fc24d3c1cb0ece52e0bf3638c21079b91f624ae79",
+  "equalLineByLine": true
+}

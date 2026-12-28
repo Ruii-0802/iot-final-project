@@ -1,0 +1,31 @@
+> hvigor [32mFinished :entry:clean... after 18 ms [39m
+> hvigor [32mFinished :entry:default@PreBuild... after 346 ms [39m
+> hvigor [32mFinished :entry:default@CreateModuleInfo... after 5 ms [39m
+> hvigor [32mFinished :entry:default@GenerateMetadata... after 13 ms [39m
+> hvigor [32mFinished :entry:default@ConfigureCmake... after 1 ms [39m
+> hvigor [32mFinished :entry:default@MergeProfile... after 19 ms [39m
+> hvigor [32mFinished :entry:default@CreateBuildProfile... after 13 ms [39m
+> hvigor [32mFinished :entry:default@PreCheckSyscap... after 1 ms [39m
+> hvigor [32mFinished :entry:default@GeneratePkgContextInfo... after 5 ms [39m
+> hvigor [32mFinished :entry:default@ProcessIntegratedHsp... after 4 ms [39m
+> hvigor [32mFinished :entry:default@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mFinished :entry:default@MakePackInfo... after 12 ms [39m
+> hvigor [32mFinished :entry:default@SyscapTransform... after 6 ms [39m
+> hvigor [32mFinished :entry:default@ProcessProfile... after 219 ms [39m
+> hvigor [32mFinished :entry:default@ProcessRouterMap... after 23 ms [39m
+> hvigor [32mFinished :entry:default@BuildNativeWithNinja... after 5 ms [39m
+> hvigor [32mFinished :entry:default@ProcessResource... after 17 ms [39m
+> hvigor [32mFinished :entry:default@GenerateLoaderJson... after 56 ms [39m
+> hvigor [32mFinished :entry:default@CompileResource... after 378 ms [39m
+> hvigor [32mFinished :entry:default@BuildJS... after 32 ms [39m
+> hvigor [32mFinished :entry:default@ProcessLibs... after 38 ms [39m
+> hvigor [32mFinished :entry:default@DoNativeStrip... after 29 ms [39m
+> hvigor [32mFinished :entry:default@CacheNativeLibs... after 29 ms [39m
+> hvigor [32mFinished :entry:default@CompileArkTS... after 18 s 338 ms [39m
+> hvigor [32mFinished :entry:default@GeneratePkgModuleJson... after 8 ms [39m
+> hvigor [32mFinished :entry:default@PackageHap... after 724 ms [39m
+> hvigor WARN: No signingConfig found for product default
+> hvigor [32mFinished :entry:default@SignHap... after 10 ms [39m
+> hvigor [32mFinished :entry:default@CollectDebugSymbol... after 71 ms [39m
+> hvigor [32mFinished :entry:assembleHap... after 1 ms [39m
+> hvigor [32mBUILD SUCCESSFUL in 35 s 700 ms [39m

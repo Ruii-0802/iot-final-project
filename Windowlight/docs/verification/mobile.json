@@ -1,0 +1,94 @@
+{
+  "test": "Edge touch emulation",
+  "passed": [
+    {
+      "case": "竖屏旋转入口",
+      "observed": "390 × 844 @2x"
+    },
+    {
+      "case": "被划去的句子已收录",
+      "observed": true
+    },
+    {
+      "case": "红线没有到达目标时保留当前问题",
+      "observed": true
+    },
+    {
+      "case": "放大镜松手标出三个目标",
+      "observed": true
+    },
+    {
+      "case": "三条回复拖到两条原话",
+      "observed": true
+    },
+    {
+      "case": "竖持设备使用旋转画面完整通关",
+      "observed": {
+        "steps": 71,
+        "touchSwipes": [
+          "Parallel",
+          "Parallel",
+          "Ticket",
+          "Street",
+          "Street",
+          "Street",
+          "Align",
+          "Why",
+          "Why",
+          "Why",
+          "Recipient",
+          "Key"
+        ]
+      }
+    },
+    {
+      "case": "六种视口的热区与重排",
+      "observed": "640×320 / 844×390 / 1194×834 / 360×800 / 932×430 / 390×844"
+    },
+    {
+      "case": "低语和重播均启动解码后的声音",
+      "observed": [
+        [
+          4.8,
+          "running"
+        ],
+        [
+          4.8,
+          "running"
+        ]
+      ]
+    },
+    {
+      "case": "关闭音效后重听仍展示字幕和说明",
+      "observed": true
+    },
+    {
+      "case": "黄纸线索淡去后可以点按重读",
+      "observed": true
+    },
+    {
+      "case": "暂停超过原切镜期后恢复，删评可在手记重读",
+      "observed": true
+    },
+    {
+      "case": "多篇独立续读",
+      "observed": "Authors → Threshold → Authors"
+    },
+    {
+      "case": "最新槽损坏后回退一条有效操作",
+      "observed": "Paper → Portrait"
+    },
+    {
+      "case": "双槽损坏重新开始",
+      "observed": "Threshold"
+    },
+    {
+      "case": "写入失败后可继续，重试恢复读档",
+      "observed": "Portrait"
+    }
+  ],
+  "exceptions": [],
+  "requests": [],
+  "completed": true,
+  "captureCount": 16
+}

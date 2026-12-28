@@ -1,0 +1,17 @@
+**/.hvigor/
+**/.idea/
+**/oh_modules/
+**/build/
+**/.preview/
+**/local.properties
+*.cer
+*.p12
+*.p7b
+*.csr
+*.jks
+*.keystore
+*.log
+**/__pycache__/
+*.pyc
+*.env
+*.key

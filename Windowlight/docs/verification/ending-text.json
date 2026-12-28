@@ -1,0 +1,48 @@
+[
+  {
+    "path": 0,
+    "checked": [
+      "Bridge",
+      "Lights",
+      "Care",
+      "Running",
+      "LockedEnd"
+    ],
+    "poemMatches": true
+  },
+  {
+    "path": 1,
+    "checked": [
+      "Whistle",
+      "Key",
+      "See",
+      "Caught",
+      "Blessing"
+    ],
+    "keyLineMatches": true,
+    "closingLineMatches": true
+  },
+  {
+    "path": 2,
+    "checked": [
+      "Bridge",
+      "Lights",
+      "Care",
+      "Running",
+      "LockedEnd"
+    ],
+    "poemMatches": true
+  },
+  {
+    "path": 3,
+    "checked": [
+      "Whistle",
+      "Key",
+      "See",
+      "Caught",
+      "Blessing"
+    ],
+    "keyLineMatches": true,
+    "closingLineMatches": true
+  }
+]
