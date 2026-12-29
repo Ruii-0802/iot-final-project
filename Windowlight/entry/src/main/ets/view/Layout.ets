@@ -1,4 +1,4 @@
-// Windowlight scaffold / A / temporary integration interface
+// Dimensions are logical vp at 820 x 380. The host fits this canvas inside the safe area.
 export const W: number = 820
 export const H: number = 380
 export const INK: string = '#132632'
@@ -155,13 +155,47 @@ export class Frame {
     this.icon(name,x+10.5,y+10.5,19)
     this.hit(action,label,x,y,40,40,20)
   }
-
-  // Native input in the scaffold uses named buttons. Pointer handlers remain inert.
-  thread(x: number,y: number,ax: number,ay: number,w: number,h: number): void {}
-  binding(x: number,y: number): number { return -1 }
-  photo(x: number,y: number): boolean { return false }
-  detail(x: number,y: number): string { return '' }
-  pair(x: number,y: number,row: number=-1): string { return '' }
+  thread(x: number,y: number,areaX: number,areaY: number,areaW: number,areaH: number): void {
+    this.drag='thread'
+    this.silk.x=x
+    this.silk.y=y
+    this.silk.x0=areaX
+    this.silk.y0=areaY
+    this.silk.x1=areaX+areaW
+    this.silk.y1=areaY+areaH
+    this.box(x-9,y-9,18,18,'#AC4638',9,'#FFE7C6',1.2)
+    this.box(x-3,y-3,6,6,'#FFDBAB',3)
+    this.box(x-12,y-12,24,24,CLEAR,12,'#FFF3D7',.9).motion='pulse'
+  }
+  binding(x: number,y: number): number {
+    if (this.drag!=='bind' || x<408 || x>659 || y<87 || y>=315) return -1
+    return Math.min(2,Math.floor((y-87)/78))
+  }
+  photo(x: number,y: number): boolean {
+    return this.drag==='glass' && x>=34 && y>=71 && x<516 && y<342
+  }
+  detail(x: number,y: number): string {
+    if (!this.photo(x,y)) return ''
+    for (let k=0;k<this.targets.length;k++) {
+      const t=this.targets[k]
+      if (['a','b','c','look0','look1','look2'].includes(t.action) &&
+        x>=t.x && x<=t.x+t.w && y>=t.y && y<=t.y+t.h) return t.action
+    }
+    return 'x'
+  }
+  pair(x: number,y: number,row: number=-1): string {
+    if (this.drag==='bind') {
+      if (row<0 || row>2 || x<32 || x>345 || y<80 || y>297) return ''
+      return 'abcdef'.charAt(2*row+(y>187 ? 1 : 0))
+    }
+    if (this.drag!=='thread') return ''
+    for (let k=0;k<this.targets.length;k++) {
+      const t=this.targets[k]
+      if ((t.action==='a'||t.action==='b'||t.action==='c') &&
+        x>=t.x-4 && y>=t.y-5 && x<t.x+t.w+4 && y<t.y+t.h+5) return t.action
+    }
+    return ''
+  }
   pulse(x: number,y: number): void {
     this.box(x-15,y-15,30,30,'#4822140B',15,'#CFFDE0A8',1.1).motion='pulse'
     this.box(x-7,y-7,14,14,'#98221712',7,'#FFF3CF',1)
